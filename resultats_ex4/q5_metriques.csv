@@ -1,0 +1,7 @@
+,validation,test (futur)
+ROC-AUC,0.924,0.923
+PR-AUC,0.63,0.676
+precision,0.614,0.803
+recall,0.646,0.47
+F1,0.63,0.593
+PR-AUC aléatoire (= prévalence),0.028,0.025

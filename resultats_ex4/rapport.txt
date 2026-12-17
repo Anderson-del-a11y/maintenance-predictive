@@ -1,0 +1,134 @@
+Fichier : maintenance_predictive.csv | 124878 lignes (374 doublons écartés) | 30 équipements | 2026-01-01 → 2026-06-30
+Valeurs manquantes : 8292 | taux « panne < 24 h » : 2.99%
+
+==============================================================================
+Q1 — Existe-t-il une tendance avant les pannes ?
+==============================================================================
+156 pannes détectées. Référence = de −72 h à −49 h ; zone à risque = les 24 h avant la panne.
+    capteur  moyenne_reference  moyenne_24h_avant_panne  variation_%  %_pannes_en_hausse  d_cohen(risque vs normal)
+temperature             69.147                   75.658        9.416              92.308                      0.857
+  vibration              0.708                    1.339       89.065              96.154                      1.005
+   pressure              4.880                    4.777       -2.117              36.538                     -0.034
+      power              8.301                    9.156       10.299              69.231                      0.275
+
+→ Tendance visible sur : temperature, vibration, power (|d| ≥ 0,5 ou variation ≥ 5 %).
+(Graphique : resultats_ex4/profil_avant_panne.html)
+
+==============================================================================
+Q2 — Quelles variables sont les plus corrélées au risque ?
+==============================================================================
+Variables brutes (corrélation avec failure_next_24h) :
+                 pearson  spearman
+vibration          0.453     0.210
+temperature        0.180     0.136
+operating_hours    0.058     0.070
+power              0.047     0.050
+pressure          -0.005    -0.006
+
+Top 8 des variables dérivées (fenêtres glissantes 24 h, Spearman) :
+vibration              0.210
+vibration_std24        0.200
+vibration_delta24      0.196
+vibration_moy24        0.186
+temperature_delta24    0.182
+pressure_std24         0.147
+temperature            0.136
+temperature_std24      0.129
+
+Corrélation entre capteurs (Pearson) :
+             temperature  vibration  pressure  power
+temperature         1.00       0.39      0.68   0.75
+vibration           0.39       1.00      0.26   0.33
+pressure            0.68       0.26      1.00   0.67
+power               0.75       0.33      0.67   1.00
+
+→ Variable la plus liée au risque : vibration (ρ = +0.210).
+Rappel : corrélation ≠ causalité ; une corrélation faible n'exclut pas un lien non linéaire.
+
+==============================================================================
+Q3 — Les équipements ont-ils des profils différents ?
+==============================================================================
+              temperature  vibration  pressure  power  taux_risque_%  nb_pannes  heures_max
+equipment_id                                                                               
+MTR-001             75.65       0.79      7.32  11.82           4.75          8         680
+MTR-002             58.02       0.42      1.92   4.60           1.68          3        1717
+MTR-003             69.22       0.61      4.15   8.29           2.32          4        1123
+MTR-004             75.27       0.71      6.88  12.79           3.50          6         916
+MTR-005             72.57       0.53      3.89   7.94           6.05         10         612
+MTR-006             66.88       0.60      4.13   8.29           1.06          2        2228
+MTR-007             65.41       0.54      5.67   5.62           1.69          3        1443
+MTR-008             74.16       0.78      7.07  12.73           3.48          6        1399
+MTR-009             62.24       0.63      4.28   8.79           2.87          5        1372
+MTR-010             66.96       0.54      5.42   6.86           5.17          9         905
+MTR-011             77.57       0.68      7.36  12.99           1.65          3        1230
+MTR-012             62.92       0.57      4.22   8.29           1.13          2        1344
+MTR-013             66.96       0.55      3.91   8.44           2.21          4        1746
+MTR-014             63.26       0.45      5.45   6.57           2.88          5        1158
+MTR-015             52.90       0.44      1.72   4.10           4.04          7         830
+MTR-016             59.83       0.49      1.73   4.17           1.71          3        1512
+MTR-017             69.33       0.63      4.56   8.18           4.12          7         932
+MTR-018             72.25       0.53      4.32   7.76           1.72          3        1458
+MTR-019             70.21       0.59      3.64   8.51           1.71          3        1989
+MTR-020             66.04       0.47      5.30   6.73           2.33          4        1112
+MTR-021             65.46       0.54      5.46   6.41           3.53          6         755
+MTR-022             67.97       0.50      5.19   7.35           5.31          9         744
+MTR-023             75.98       0.73      7.22  12.02           4.11          7         728
+MTR-024             72.11       0.59      3.77   7.49           2.75          5        1617
+MTR-025             65.66       0.66      4.98   6.37           5.32          9         731
+MTR-026             56.52       0.44      1.73   4.60           3.52          6        1129
+MTR-027             68.08       0.53      4.12   7.96           2.90          5        1794
+MTR-028             80.17       0.71      7.25  12.72           1.72          3        1326
+MTR-029             78.30       0.71      6.91  12.72           1.12          2        1800
+MTR-030             58.58       0.56      5.46   6.99           4.07          7         869
+
+Part de variance expliquée par l'équipement (η²) : 0,01 faible · 0,06 moyen · 0,14 fort
+  temperature  η² = 0.796
+  vibration    η² = 0.117
+  pressure     η² = 0.997
+  power        η² = 0.656
+
+→ Si η² est élevé, les équipements ont des niveaux « normaux » différents : normaliser par équipement (z-score) ou ajouter equipment_id comme variable.
+
+==============================================================================
+Q4 — Coût d'un faux négatif (FN) par rapport à un faux positif (FP)
+==============================================================================
+Faux négatif = panne non détectée → arrêt non planifié, réparation en urgence, perte de production,
+  risque sécurité. Faux positif = fausse alerte → inspection ou maintenance inutile.
+En maintenance, un FN coûte généralement 5 à 50 fois plus qu'un FP : on privilégie donc le RECALL.
+
+Hypothèse de travail (à justifier avec l'entreprise) : coût(FN) = 10 × coût(FP).
+Seuil théorique si les probabilités sont calibrées : C_FP/(C_FP+C_FN) = 0.091
+
+Coût sur la période de test :
+                           stratégie  FN    FP  coût_total
+                           seuil 0,5 331    72      3382.0
+seuil optimisé sur validation (0.18) 129   539      1829.0
+          ne rien prédire (baseline) 624     0      6240.0
+                        tout alerter   0 24250     24250.0
+
+→ Abaisser le seuil augmente le recall mais crée des fausses alertes : le seuil se règle sur le coût métier, pas sur 0,5.
+
+==============================================================================
+Q5 — Le modèle reste-t-il performant sur une période future ?
+==============================================================================
+Découpage chronologique : train ≤ 2026-04-19 (74702) | validation ≤ 2026-05-25 (24928) | test après (24874)
+                                 validation  test (futur)
+ROC-AUC                               0.924         0.923
+PR-AUC                                0.630         0.676
+precision                             0.614         0.803
+recall                                0.646         0.470
+F1                                    0.630         0.593
+PR-AUC aléatoire (= prévalence)       0.028         0.025
+
+Stabilité par blocs chronologiques du test :
+  bloc 1 (2026-05-26 → 2026-06-07) : PR-AUC = 0.688
+  bloc 2 (2026-06-07 → 2026-06-19) : PR-AUC = 0.651
+  bloc 3 (2026-06-19 → 2026-06-30) : PR-AUC = 0.665
+
+Dérive des capteurs (moyenne test − moyenne train, en écarts-types du train) :
+  temperature  -0.11
+  vibration    -0.09
+  pressure     -0.01
+  power        -0.01
+
+→ Écart de PR-AUC validation → test : -0.046. Une baisse marquée ou une dérive notable indique un besoin de ré-entraînement périodique.

@@ -1,0 +1,102 @@
+name: Build application Windows (exe)
+
+# Lancement : onglet Actions -> « Build application Windows (exe) » -> Run workflow (choisir la variante),
+# ou en poussant un tag :  git tag v1.0.0 && git push origin v1.0.0   (publie aussi une Release avec les .zip)
+on:
+  workflow_dispatch:
+    inputs:
+      variante:
+        description: "Variante à construire"
+        type: choice
+        default: complet
+        options: [complet, lite, les-deux]
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write        # nécessaire pour attacher les .zip à la Release
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        shell: bash
+        run: |
+          case "${{ inputs.variante }}" in
+            lite)    m='["lite"]' ;;
+            complet) m='["complet"]' ;;
+            *)       m='["complet","lite"]' ;;     # tag poussé ou « les-deux »
+          esac
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      PYTHONUTF8: "1"                 # accents et symboles dans les sorties des scripts embarqués
+      PYTHONIOENCODING: utf-8
+      EXE: .\dist\MaintenancePredictive\MaintenancePredictive.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Construire l'exécutable
+        shell: pwsh
+        run: |
+          if ("${{ matrix.variante }}" -eq "lite") { .\scripts\build.ps1 -Lite } else { .\scripts\build.ps1 }
+
+      - name: Contrôle des modules, bibliothèques et fichiers embarqués
+        shell: pwsh
+        run: |
+          & $env:EXE --verifier
+          if ($LASTEXITCODE -ne 0) { throw "--verifier en échec" }
+
+      - name: Test des scripts embarqués (exercice 4)
+        shell: pwsh
+        run: |
+          & $env:EXE --analyse
+          if ($LASTEXITCODE -ne 0) { throw "--analyse en échec" }
+
+      - name: Test des modèles (version complète)
+        if: matrix.variante == 'complet'
+        shell: pwsh
+        run: |
+          & $env:EXE --test
+          if ($LASTEXITCODE -ne 0) { throw "--test en échec" }
+
+      - name: Archive .zip du dossier prêt à l'emploi
+        shell: pwsh
+        run: |
+          7z a -tzip -mx=5 "MaintenancePredictive-${{ matrix.variante }}-windows.zip" ".\dist\MaintenancePredictive\*"
+          if ($LASTEXITCODE -ne 0) { throw "Création du zip en échec" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MaintenancePredictive-${{ matrix.variante }}-windows
+          path: MaintenancePredictive-${{ matrix.variante }}-windows.zip
+          compression-level: 0          # déjà compressé
+          retention-days: 30
+
+      - name: Publier dans la Release (tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MaintenancePredictive-${{ matrix.variante }}-windows.zip
+          generate_release_notes: true

@@ -1,0 +1,21 @@
+{
+  "lignes_brutes": 124878,
+  "doublons": 374,
+  "lignes_propres": 124504,
+  "manquants": {
+    "temperature": 1922,
+    "vibration": 2107,
+    "pressure": 2063,
+    "power": 2237
+  },
+  "moteur": "PySpark + pandas",
+  "duree_pandas_s": 0.1,
+  "duree_spark_s": 15.86,
+  "memoire_pandas_Mo": 8.9,
+  "seuils": {
+    "temperature": 81.97,
+    "vibration": 1.195,
+    "pressure": 7.42,
+    "power": 17.27
+  }
+}

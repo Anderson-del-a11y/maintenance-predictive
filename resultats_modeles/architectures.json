@@ -1,0 +1,157 @@
+{
+ "MLP": [
+  {
+   "couche": "Entrée",
+   "type": "Input",
+   "forme": "25",
+   "paramètres": 0,
+   "détail": "variables agrégées (fenêtres 6 h / 24 h)"
+  },
+  {
+   "couche": "dense_1",
+   "type": "Dense",
+   "forme": "32",
+   "paramètres": 832,
+   "détail": "32 unités, relu"
+  },
+  {
+   "couche": "dense_2",
+   "type": "Dense",
+   "forme": "16",
+   "paramètres": 528,
+   "détail": "16 unités, relu"
+  },
+  {
+   "couche": "dense_3",
+   "type": "Dense",
+   "forme": "1",
+   "paramètres": 17,
+   "détail": "1 unités, sigmoid"
+  }
+ ],
+ "LSTM": [
+  {
+   "couche": "Entrée",
+   "type": "Input",
+   "forme": "24×5",
+   "paramètres": 0,
+   "détail": "24 h × 5 capteurs"
+  },
+  {
+   "couche": "lstm",
+   "type": "LSTM",
+   "forme": "32",
+   "paramètres": 4864,
+   "détail": "32 unités"
+  },
+  {
+   "couche": "dropout",
+   "type": "Dropout",
+   "forme": "32",
+   "paramètres": 0,
+   "détail": "taux 0.3"
+  },
+  {
+   "couche": "dense",
+   "type": "Dense",
+   "forme": "16",
+   "paramètres": 528,
+   "détail": "16 unités, relu"
+  },
+  {
+   "couche": "dense_1",
+   "type": "Dense",
+   "forme": "1",
+   "paramètres": 17,
+   "détail": "1 unités, sigmoid"
+  }
+ ],
+ "CNN 1D": [
+  {
+   "couche": "Entrée",
+   "type": "Input",
+   "forme": "24×5",
+   "paramètres": 0,
+   "détail": "24 h × 5 capteurs"
+  },
+  {
+   "couche": "conv1d",
+   "type": "Conv1D",
+   "forme": "24×32",
+   "paramètres": 832,
+   "détail": "32 filtres, noyau 5, dilatation 1"
+  },
+  {
+   "couche": "conv1d_1",
+   "type": "Conv1D",
+   "forme": "24×32",
+   "paramètres": 5152,
+   "détail": "32 filtres, noyau 5, dilatation 2"
+  },
+  {
+   "couche": "global_max_pooling1d",
+   "type": "GlobalMaxPooling1D",
+   "forme": "32",
+   "paramètres": 0,
+   "détail": ""
+  },
+  {
+   "couche": "dropout_1",
+   "type": "Dropout",
+   "forme": "32",
+   "paramètres": 0,
+   "détail": "taux 0.3"
+  },
+  {
+   "couche": "dense_2",
+   "type": "Dense",
+   "forme": "16",
+   "paramètres": 528,
+   "détail": "16 unités, relu"
+  },
+  {
+   "couche": "dense_3",
+   "type": "Dense",
+   "forme": "1",
+   "paramètres": 17,
+   "détail": "1 unités, sigmoid"
+  }
+ ],
+ "Autoencodeur": [
+  {
+   "couche": "Entrée",
+   "type": "Input",
+   "forme": "24×5",
+   "paramètres": 0,
+   "détail": "24 h × 5 capteurs"
+  },
+  {
+   "couche": "lstm_1",
+   "type": "LSTM",
+   "forme": "16",
+   "paramètres": 1408,
+   "détail": "16 unités"
+  },
+  {
+   "couche": "repeat_vector",
+   "type": "RepeatVector",
+   "forme": "24×16",
+   "paramètres": 0,
+   "détail": ""
+  },
+  {
+   "couche": "lstm_2",
+   "type": "LSTM",
+   "forme": "24×16",
+   "paramètres": 2112,
+   "détail": "16 unités"
+  },
+  {
+   "couche": "time_distributed",
+   "type": "TimeDistributed",
+   "forme": "24×5",
+   "paramètres": 85,
+   "détail": ""
+  }
+ ]
+}

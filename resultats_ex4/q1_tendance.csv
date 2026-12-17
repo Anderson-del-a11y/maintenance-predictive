@@ -1,0 +1,5 @@
+capteur,moyenne_reference,moyenne_24h_avant_panne,variation_%,%_pannes_en_hausse,d_cohen(risque vs normal)
+temperature,69.147,75.658,9.416,92.308,0.857
+vibration,0.708,1.339,89.065,96.154,1.005
+pressure,4.88,4.777,-2.117,36.538,-0.034
+power,8.301,9.156,10.299,69.231,0.275

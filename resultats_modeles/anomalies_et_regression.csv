@@ -1,0 +1,3 @@
+méthode,métrique,valeur
+Isolation Forest,PR-AUC test,0.27662720375947
+Régression linéaire (température +1 h),MAE test,0.7461267973702036

@@ -1,0 +1,5 @@
+stratégie,FN,FP,coût_total
+"seuil 0,5",331,72,3382.0
+seuil optimisé sur validation (0.18),129,539,1829.0
+ne rien prédire (baseline),624,0,6240.0
+tout alerter,0,24250,24250.0

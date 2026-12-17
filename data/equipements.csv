@@ -1,0 +1,31 @@
+equipment_id,type,site,puissance_nominale_kw,annee_installation,fabricant
+MTR-001,Compresseur,Douala-Bonabéri,20.3,2017,WEG
+MTR-002,Ventilateur,Edéa,8.1,2024,ABB
+MTR-003,Moteur,Kribi,14.0,2022,Siemens
+MTR-004,Compresseur,Douala-Bonabéri,22.5,2016,WEG
+MTR-005,Moteur,Edéa,13.7,2024,Grundfos
+MTR-006,Moteur,Kribi,14.3,2016,Grundfos
+MTR-007,Pompe,Douala-Bonabéri,9.7,2016,Siemens
+MTR-008,Compresseur,Edéa,22.1,2023,ABB
+MTR-009,Moteur,Kribi,15.1,2022,Atlas Copco
+MTR-010,Pompe,Douala-Bonabéri,11.8,2016,WEG
+MTR-011,Compresseur,Edéa,22.7,2016,WEG
+MTR-012,Moteur,Kribi,14.4,2023,Atlas Copco
+MTR-013,Moteur,Douala-Bonabéri,14.7,2022,WEG
+MTR-014,Pompe,Edéa,11.6,2019,ABB
+MTR-015,Ventilateur,Kribi,7.0,2023,Siemens
+MTR-016,Ventilateur,Douala-Bonabéri,7.2,2021,ABB
+MTR-017,Moteur,Edéa,13.9,2017,WEG
+MTR-018,Moteur,Kribi,13.2,2024,Grundfos
+MTR-019,Moteur,Douala-Bonabéri,14.7,2022,Siemens
+MTR-020,Pompe,Edéa,11.6,2024,Grundfos
+MTR-021,Pompe,Kribi,11.0,2020,ABB
+MTR-022,Pompe,Douala-Bonabéri,12.4,2023,Siemens
+MTR-023,Compresseur,Edéa,20.9,2017,WEG
+MTR-024,Moteur,Kribi,12.6,2018,WEG
+MTR-025,Pompe,Douala-Bonabéri,10.9,2023,WEG
+MTR-026,Ventilateur,Edéa,8.0,2019,Siemens
+MTR-027,Moteur,Kribi,13.8,2020,Siemens
+MTR-028,Compresseur,Douala-Bonabéri,22.2,2019,Atlas Copco
+MTR-029,Compresseur,Edéa,22.1,2023,Siemens
+MTR-030,Pompe,Kribi,12.0,2016,ABB

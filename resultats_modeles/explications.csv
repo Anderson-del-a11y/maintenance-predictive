@@ -1,0 +1,4 @@
+cas,équipement,date,score,explication
+vraie alerte,MTR-005,2026-06-05 16:00:00,0.9982245429416212,"temperature_moy6 (+0.00), vibration_std24 (+0.00), pressure_std6 (+0.00), temperature_moy24 (+0.00), temperature_std24 (+0.00)"
+panne manquée,MTR-004,2026-06-14 01:00:00,0.6443288031005963,"temperature_delta24 (+0.31), vibration_std24 (+0.28), operating_hours (-0.18), temperature_std24 (+0.14), temperature_std6 (+0.12)"
+fausse alerte,MTR-025,2026-06-05 00:00:00,0.9915692758238497,"temperature_delta24 (+0.01), pressure_std24 (+0.01), vibration_std24 (+0.01), pressure_std6 (+0.01), temperature_moy6 (+0.01)"

@@ -1,0 +1,4 @@
+services:
+  app: {build: ., ports: ["8501:8501"]}
+  api: {build: ., command: uvicorn api:app --app-dir src --host 0.0.0.0, ports: ["8000:8000"]}
+  kafka: {image: "apache/kafka:3.9.0", ports: ["9092:9092"]}
